@@ -28,6 +28,7 @@ const onclick = function(){
    const contenttitle = document.createElement("div");
 
    const ip_title = document.createElement("input"); ip_title.placeholder = "Title";
+   ip_title.required = true;
    const ip_auth = document.createElement("input"); ip_auth.placeholder = "Author";
    const ip_pages = document.createElement("input"); ip_pages.placeholder = "Pages";
    ip_pages.type = "number";
@@ -46,7 +47,16 @@ const onclick = function(){
    // BUTTON TO ADD BOOK
    const btn2 = document.createElement("button");
    btn2.textContent = "Add Book to Library";
-   btn2.addEventListener("click", () => {
+   btn2.addEventListener("click", (e) => {
+
+       if (!ip_title.checkValidity()) {
+            e.preventDefault();
+            ip_title.setCustomValidity("Enter the name please");
+            ip_title.reportValidity();
+            return;
+       } else {
+            ip_title.setCustomValidity("");
+       }  
        const u_id = crypto.randomUUID();
        // Get checked radio value
        const selectedRadio = document.querySelector('input[name="radio"]:checked').value;
